@@ -1201,5 +1201,20 @@
     }
     document.getElementById('year').textContent = new Date().getFullYear();
 </script>
+<script>
+/* Hide the filename in the address bar when the static host serves this page as
+   /index.html (e.g. after returning from privacy.html / terms.html / cookies.html):
+   replace it with the clean root URL without reloading. Query and hash are kept. */
+(function(){
+  try{
+    if(location.protocol!=='http:'&&location.protocol!=='https:')return;
+    if(location.pathname.slice(-11)!=='/index.html')return;
+    var clean=location.pathname.slice(0,-11);
+    if(clean==='')clean='/';
+    else if(clean.slice(-1)!=='/')clean+='/';
+    history.replaceState(null,'',clean+location.search+location.hash);
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
